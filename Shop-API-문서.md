@@ -8,139 +8,30 @@ Shop 에 필요한 이미지 파일은 최대 5개까지 업로드가 가능하�
 
 
 
-## 1. API 기본 정보
+## 1. Shop 등록
 
-### 1-1. 등록
+### 1-1. 기본 정보
 
-| 메서드 | 요청 URI  | 출력 포멧 | 설명      |
+| 메서드 | URI       | 출력 포멧 | 설명      |
 | ------ | --------- | --------- | --------- |
 | POST   | /v1/shops | JSON      | Shop 등록 |
 
 
 
-### 1-2. 리스트 조회
-
-| 메서드 | 요청 URI  | 출력 포멧 | 설명             |
-| ------ | --------- | --------- | ---------------- |
-| GET    | /v1/shops | JSON      | Shop 리스트 조회 |
-
-- 파라미터 (Query String)
-
-  | 파라미터명 | 필수 여부 | 설명                                                         |
-  | ---------- | --------- | ------------------------------------------------------------ |
-  | type       | O         | 검색 유형<br />- `shopName`: 샵 이름으로 검색<br />- `location`: 지역으로 검색<br />- `like`: 좋아요 개수 순으로 검색<br />- `rate`: 평점 순으로 검색 |
-  | page       | X         | 페이지 수<br />- default `0`                                 |
-  | count      | X         | 조회 결과 개수<br />- default `10`                           |
-  | order      | X         | 정렬조건<br />- `asc`: 오름차순 (default)<br />- `desc`: 내림차순 |
-
-
-
-### 1-3. 상세 조회
-
-| 메서드 | 요청 URI                | 출력 포멧 | 설명           |
-| ------ | ----------------------- | --------- | -------------- |
-| GET    | /v1/shops/details/${id} | json      | Shop 상세 조회 |
-
-- 경로 변수 (Path Variable)
-
-  | 변수명 | 필수 여부 | 설명                |
-  | ------ | --------- | ------------------- |
-  | ${id}  | O         | 조회 대상 Shop의 Id |
-
-
-
-### 1-4. 수정
-
-| 메서드 | 요청 URI        | 출력 포멧 | 설명      |
-| ------ | --------------- | --------- | --------- |
-| PATCH  | /v1/shops/${id} | json      | Shop 수정 |
-
-- 경로 변수 (Path Variable)
-
-  | 변수명 | 필수 여부 | 설명                |
-  | ------ | --------- | ------------------- |
-  | ${id}  | O         | 수정 대상 Shop의 Id |
-
-
-
-### 1-5. 삭제
-
-| 메서드 | 요청 URI        | 출력 포멧 | 설명      |
-| ------ | --------------- | --------- | --------- |
-| DELETE | /v1/shops/${id} | json      | Shop 삭제 |
-
-- 경로 변수 (Path Variable)
-
-  | 변수명 | 필수 여부 | 설명                |
-  | ------ | --------- | ------------------- |
-  | ${id}  | O         | 삭제 대상 Shop의 Id |
-
-
-
-### 1-6. 좋아요
-
-| 메서드 | 요청 URI             | 출력 포멧 | 설명        |
-| ------ | -------------------- | --------- | ----------- |
-| POST   | /v1/shop/likes/${id} | json      | Shop 좋아요 |
-
-- 경로 변수 (Path Variable)
-
-  | 변수명 | 필수 여부 | 설명                |
-  | ------ | --------- | ------------------- |
-  | ${id}  | O         | 삭제 대상 Shop의 Id |
-
-
-
-### 1-7. 좋아요 취소
-
-| 메서드 | 요청 URI             | 출력 포멧 | 설명             |
-| ------ | -------------------- | --------- | ---------------- |
-| DELETE | /v1/shop/likes/${id} | json      | Shop 좋아요 취소 |
-
-- 경로 변수 (Path Variable)
-
-  | 변수명 | 필수 여부 | 설명                |
-  | ------ | --------- | ------------------- |
-  | ${id}  | O         | 삭제 대상 Shop의 Id |
-
-
-
-
-
-## 2. 요청 헤더
-
-### 2-1. 등록 요청 헤더
+### 1-2. 요청 헤더
 
 | 헤더 key      | 필수 여부 | 설명                                                         |
 | ------------- | --------- | ------------------------------------------------------------ |
 | Authorization | O         | Authorization: Bearer ${ACCESS_TOKEN}<br />권한 정보가 포함된 액세스 토큰을 포함하여 요청 |
-| Content-Type  | O         | multipart/form-data;                                         |
+| Content-Type  | O         | multipart/form-data                                          |
 
 
 
-### 2-2. 리스트 조회, 상세 조회, 삭제, 좋아요, 좋아요 취소 요청 헤더
-
-| 헤더 key      | 필수 여부 | 설명                                                         |
-| ------------- | --------- | ------------------------------------------------------------ |
-| Authorization | O         | Authorization: Bearer ${ACCESS_TOKEN}<br />권한 정보가 포함된 액세스 토큰을 포함하여 요청 |
-
-
-
-### 2-3. 수정 요청 헤더
-
-| 헤더 key      | 필수 여부 | 설명                                                         |
-| ------------- | --------- | ------------------------------------------------------------ |
-| Authorization | O         | Authorization: Bearer ${ACCESS_TOKEN}<br />권한 정보가 포함된 액세스 토큰을 포함하여 요청 |
-| Content-Type  | O         | application/json                                             |
-
-
-
-## 3. 요청 본문
-
-### 3-1. 등록 요청 본문
+### 1-3. 요청 본문
 
 | 요청 변수명                      | 데이터 타입 | 제약 사항 | 필수 여부 | 기본값      | 설명                                                         |
 | -------------------------------- | ----------- | --------- | --------- | ----------- | ------------------------------------------------------------ |
+| images                           | Multipart   |           | X         |             | 이미지 첨부 파일(최대 5개 가능)<br />- image 파라미터를 사용할 때는 데이터를 multipart 형식으로 전송해야 한다. |
 | name                             | String      | 128       | O         |             | 샵 이름                                                      |
 | contact                          | String      | 13        | O         |             | 샵 대표 연락처                                               |
 | url                              | String      | 1024      | X         |             | SNS 대표 URL                                                 |
@@ -173,27 +64,155 @@ Shop 에 필요한 이미지 파일은 최대 5개까지 업로드가 가능하�
 | supportFacilities                | JSON Array  |           | X         |             | 편의시설 정보                                                |
 | supportFacilities.id             | String      |           | X         |             | 편의 시설 아이디                                             |
 | supportFacilities.name           | String      |           | X         |             | 편의 시설 이름                                               |
-| images                           | Multipart   |           | X         |             | 이미지 첨부 파일(최대 5개 가능)<br />- image 파라미터를 사용할 때는 데이터를 multipart 형식으로 전송해야 한다. |
 
 
 
-### 3-2. 수정 요청 본문
+### 1-4. 요청 예시
 
-[등록](#3-1-등록) 부분과 동일한 형태로 수정이 필요한 필드값만 작성하면 됩니다. 단, 좋아요(likes), 평점(rate)은 API 통해서만 수정가능하기 때문에 만약 본문에 해당 필드들을 명시하여 요청을 보내더라도 해당 필드값들은 무시합니다.
+``` http
+POST /shop HTTP/1.1
+Authorization: Bearer ${ACCESS_TOKEN}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="images"; filename="image1.jpg"
+Content-Type: image/jpeg
+
+<이미지 데이터>
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="images"; filename="image2.jpg"
+Content-Type: image/jpeg
+
+<이미지 데이터>
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="shopRegistrationRequest"
+Content-Type: application/json
+
+{
+  "name": "시술소1",
+  "contact": "010-1234-5678",
+  "url": "www.naver.com",
+  "introduction": "안녕하세요 시술소1 입니다. 두피문신, 눈썹문신, 입술문신 전문입니다.",
+  "operations": [
+    {
+      "id": 1,
+      "name": "두피문신"
+    },
+    {
+      "id": 2,
+      "name": "눈썹문신"
+    },
+    {
+      "id": 3,
+      "name": "입술문신"
+    }
+  ],
+  "businessTime": {
+    "openTime": "09:00",
+    "closeTime": "18:00",
+    "breakBeginTime": "12:00",
+    "breakEndTime": "13:00",
+    "offDayOfWeek": ["sunday", "monday"]
+  },
+  "address": {
+    "dongCode": "",
+    "siDoName": "서울특별시",
+    "siGoonGooName": "마포구",
+    "eubMyunDongName": "상암동",
+    "roadNameCode": "",
+    "roadName": "월드컵북로",
+    "underGround": "",
+    "roadMainNum": "481",
+    "roadSubNum": "",
+    "siGoonGooBuildingName": "상암 오벨리스크 2차",
+    "zipCode": "03902",
+    "apartComplex": "1",
+    "eubMyungDongSerialNumber": "",
+    "latitude": "",
+    "longitude": ""
+  },
+  "categories": [
+    {
+      "id": "1L",
+      "name": "머리미용"
+    },
+    {
+      "id": "2L",
+      "name": "피부미용"
+    }
+  ],
+  "supportFacilities": [
+    {
+      "id": 1,
+      "name": "와이파이"
+    },
+    {
+      "id": 2,
+      "name": "주차가능"
+    },
+    {
+      "id": 3,
+      "name": "개인샤워실"
+    }
+  ]
+}
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+```
 
 
 
-## 4. 응답
-
-### 4-1. 등록 응답
+### 1-5. 응답
 
 ``` http
 HTTP/1.1 201 Created
 ```
 
+- 에러 응답은 [8. 에러](#8-에러) 참고
 
 
-### 4-2. 리스트 조회 응답
+
+
+
+## 2. Shop 리스트 조회
+
+### 2-1. 기본 정보
+
+| 메서드 | 요청 URI  | 출력 포멧 | 설명             |
+| ------ | --------- | --------- | ---------------- |
+| GET    | /v1/shops | JSON      | Shop 리스트 조회 |
+
+- 파라미터 (Query String)
+
+  | 파라미터명 | 필수 여부 | 설명                                                         |
+  | ---------- | --------- | ------------------------------------------------------------ |
+  | type       | O         | 검색 유형<br />- `shopName`: 샵 이름으로 검색<br />- `location`: 지역으로 검색<br />- `like`: 좋아요 개수 순으로 검색<br />- `rate`: 평점 순으로 검색 |
+  | page       | X         | 페이지 수<br />- default `0`                                 |
+  | count      | X         | 조회 결과 개수<br />- default `10`                           |
+  | order      | X         | 정렬조건<br />- `asc`: 오름차순 (default)<br />- `desc`: 내림차순 |
+
+
+
+### 2-2. 요청 헤더
+
+| 헤더 key      | 필수 여부 | 설명                                                         |
+| ------------- | --------- | ------------------------------------------------------------ |
+| Authorization | O         | Authorization: Bearer ${ACCESS_TOKEN}<br />권한 정보가 포함된 액세스 토큰을 포함하여 요청 |
+| Content-Type  | O         | application/x-www-form-urlencoded                            |
+
+
+
+### 2-3. 요청 예시
+
+``` http
+GET /shops?type=시술소&page=0&count=10&order=asc HTTP/1.1
+Authorization: Bearer ${ACCESS_TOKEN}
+Content-Type: application/x-www-form-urlencoded
+```
+
+
+
+### 2-4. 응답
 
 ``` http
 HTTP/1.1 200 OK
@@ -201,6 +220,7 @@ Content-Type: application/json
 
 [
   {
+    "id": "2360c169-b908-4539-8cfd-b4a258d79520",
     "name": "시술소1",
     "operations": ["두피문신", "눈썹문신", "입술문신"],
     "supportFacilities": ["주차가능", "와이파이", "샤워실"],
@@ -209,6 +229,7 @@ Content-Type: application/json
     "thumbnail": "base64 encoded string",
   },
   {
+    "id": "f4804d31-9ebb-4218-9c92-4c7a29a7c4d7",
     "name": "시술소2",
     "operations": ["타투"],
     "supportFacilities": ["와이파이"],
@@ -229,15 +250,55 @@ Content-Type: application/json
 | likes             | int         | 좋아요 수                                                    |
 | thumbnail         | String      | Base64로 인코딩된 이미지 파일 (이미지 태그에 바로 넣을 수 있는 형태) |
 
+- 에러 응답은 [8. 에러](#8-에러) 참고
 
 
-### 4-3. 상세 조회 응답
+
+
+
+## 3. Shop 상세 조회
+
+### 3-1. 기본 정보
+
+| 메서드 | 요청 URI                | 출력 포멧 | 설명           |
+| ------ | ----------------------- | --------- | -------------- |
+| GET    | /v1/shops/details/${id} | json      | Shop 상세 조회 |
+
+- 경로 변수 (Path Variable)
+
+  | 변수명 | 필수 여부 | 설명                |
+  | ------ | --------- | ------------------- |
+  | ${id}  | O         | 조회 대상 Shop의 Id |
+
+
+
+### 3-2. 요청 헤더
+
+| 헤더 key      | 필수 여부 | 설명                                                         |
+| ------------- | --------- | ------------------------------------------------------------ |
+| Authorization | O         | Authorization: Bearer ${ACCESS_TOKEN}<br />권한 정보가 포함된 액세스 토큰을 포함하여 요청 |
+| Content-Type  | O         | application/x-www-form-urlencoded                            |
+
+
+
+### 3-3. 요청 예시
+
+``` http
+GET /shops/details/2360c169-b908-4539-8cfd-b4a258d79520 HTTP/1.1
+Authorization: Bearer ${ACCESS_TOKEN}
+Content-Type: application/x-www-form-urlencoded
+```
+
+
+
+### 3-4. 응답
 
 ``` http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
+  "id": "2360c169-b908-4539-8cfd-b4a258d79520",
   "name": "시술소1",
   "contact": "010-1234-5678",
   "url": "www.naver.com",
@@ -304,308 +365,214 @@ Content-Type: application/json
 | likes                       | Long        | 좋아요                                                       |
 | images                      | JSON Array  | Base64로 인코딩된 이미지 파일 (이미지 태그에 바로 넣을 수 있는 형태) |
 
+- 에러 응답은 [8. 에러](#8-에러) 참고
 
 
-### 4-4. 수정 응답
+
+## 4. Shop 수정
+
+### 4-1. 기본정보
+
+| 메서드 | 요청 URI        | 출력 포멧 | 설명      |
+| ------ | --------------- | --------- | --------- |
+| PATCH  | /v1/shops/${id} | json      | Shop 수정 |
+
+- 경로 변수 (Path Variable)
+
+  | 변수명 | 필수 여부 | 설명                |
+  | ------ | --------- | ------------------- |
+  | ${id}  | O         | 수정 대상 Shop의 Id |
+
+
+
+### 4-2. 요청 헤더
+
+| 헤더 key      | 필수 여부 | 설명                                                         |
+| ------------- | --------- | ------------------------------------------------------------ |
+| Authorization | O         | Authorization: Bearer ${ACCESS_TOKEN}<br />권한 정보가 포함된 액세스 토큰을 포함하여 요청 |
+| Content-Type  | O         | multipart/form-data                                          |
+
+
+
+### 4-3. 요청 본문 => '이미지 파일 수정 부분 때문에 수정 필요'
+
+[1. Shop 등록 API > 1-3. 요청 본문](1-3. 요청 본문) 과 동일한 형태로 수정이 필요한 필드값만 작성하면 됩니다. 단, 좋아요(likes), 평점(rate)은 각 API 통해서만 수정 가능하기 때문에 만약 본문에 필드들을 명시하여 요청을 보내더라도 해당 필드값들은 무시합니다.
+
+
+
+### 4-4. 요청 예시
+
+``` http
+PATCH /v1/shop/1 HTTP/1.1
+Authorization: Bearer ${ACCESS_TOKEN}
+Content-Type: multipart/form-data
+
+{
+  "contact": "010-1234-5678",
+  "address": {
+    "siDoName": "서울특별시",
+    "siGoonGooName": "마포구",
+    "eubMyunDongName": "상암동",
+    "roadName": "월드컵북로",
+    "roadMainNum": "482",
+    "siGoonGooBuildingName": "상암 오벨리스크 123차",
+    "zipCode": "03902",
+    "latitude": "", 
+    "longitude": ""
+  }
+}
+```
+
+
+
+### 4-5. 응답
 
 ``` http
 HTTP/1.1 200 OK
 ```
 
+- 에러 응답은 [8. 에러](#8-에러) 참고
 
 
-### 4-5. 삭제 응답
+
+## 5. Shop 삭제
+
+### 5-1. 기본 정보
+
+| 메서드 | 요청 URI        | 출력 포멧 | 설명      |
+| ------ | --------------- | --------- | --------- |
+| DELETE | /v1/shops/${id} | JSON      | Shop 삭제 |
+
+- 경로 변수 (Path Variable)
+
+  | 변수명 | 필수 여부 | 설명                |
+  | ------ | --------- | ------------------- |
+  | ${id}  | O         | 삭제 대상 Shop의 Id |
+
+
+
+### 5-2. 요청 헤더
+
+| 헤더 key      | 필수 여부 | 설명                                                         |
+| ------------- | --------- | ------------------------------------------------------------ |
+| Authorization | O         | Authorization: Bearer ${ACCESS_TOKEN}<br />권한 정보가 포함된 액세스 토큰을 포함하여 요청 |
+| Content-Type  | O         | application/x-www-form-urlencoded                            |
+
+
+
+### 5-3. 요청 예시
+
+``` http
+GET /shops/2360c169-b908-4539-8cfd-b4a258d79520 HTTP/1.1
+Authorization: Bearer ${ACCESS_TOKEN}
+Content-Type: application/x-www-form-urlencoded
+```
+
+
+
+### 5-4. 응답
 
 ``` http
 HTTP/1.1 204 No Content
 ```
 
+- 에러 응답은 [8. 에러](#8-에러) 참고
 
 
-### 4-6. 좋아요 응답
+
+## 6. Shop 좋아요 
+
+### 6-1. 기본 정보
+
+| 메서드 | 요청 URI             | 출력 포멧 | 설명        |
+| ------ | -------------------- | --------- | ----------- |
+| POST   | /v1/shop/likes/${id} | JSON      | Shop 좋아요 |
+
+- 경로 변수 (Path Variable)
+
+  | 변수명 | 필수 여부 | 설명                |
+  | ------ | --------- | ------------------- |
+  | ${id}  | O         | 삭제 대상 Shop의 Id |
+
+
+
+### 6-2. 요청 헤더
+
+| 헤더 key      | 필수 여부 | 설명                                                         |
+| ------------- | --------- | ------------------------------------------------------------ |
+| Authorization | O         | Authorization: Bearer ${ACCESS_TOKEN}<br />권한 정보가 포함된 액세스 토큰을 포함하여 요청 |
+| Content-Type  | O         | application/x-www-form-urlencoded                            |
+
+
+
+### 6-3. 요청 예시
+
+``` http
+POST /shops/likes/2360c169-b908-4539-8cfd-b4a258d79520 HTTP/1.1
+Authorization: Bearer ${ACCESS_TOKEN}
+Content-Type: application/x-www-form-urlencoded
+```
+
+
+
+### 6-4. 응답
 
 ``` http
 HTTP/1.1 200 OK
 ```
 
+- 에러 응답은 [8. 에러](#8-에러) 참고
 
 
-### 4-7. 좋아요 취소 응답
+
+## 7. Shop 좋아요 취소
+
+### 7-1. 기본 정보
+
+| 메서드 | 요청 URI              | 출력 포멧 | 설명             |
+| ------ | --------------------- | --------- | ---------------- |
+| DELETE | /v1/shops/likes/${id} | json      | Shop 좋아요 취소 |
+
+- 경로 변수 (Path Variable)
+
+  | 변수명 | 필수 여부 | 설명                |
+  | ------ | --------- | ------------------- |
+  | ${id}  | O         | 삭제 대상 Shop의 Id |
+
+
+
+### 7-2. 요청 헤더
+
+| 헤더 key      | 필수 여부 | 설명                                                         |
+| ------------- | --------- | ------------------------------------------------------------ |
+| Authorization | O         | Authorization: Bearer ${ACCESS_TOKEN}<br />권한 정보가 포함된 액세스 토큰을 포함하여 요청 |
+| Content-Type  | O         | application/x-www-form-urlencoded                            |
+
+
+
+### 7-3. 요청 예시
+
+``` http
+DELETE /shops/likes/2360c169-b908-4539-8cfd-b4a258d79520 HTTP/1.1
+Authorization: Bearer ${ACCESS_TOKEN}
+Content-Type: application/x-www-form-urlencoded
+```
+
+
+
+### 7-4. 응답
 
 ``` http
 HTTP/1.1 204 No Content
 ```
 
-
-
-## 5. 요청/응답 예시
-
-### 5-1. 등록 요청/응답 예시
-
-- 요청
-
-  ``` http
-  POST /shop HTTP/1.1
-  Authroization: Bearer ${ACCESS_TOKEN}
-  Content-Type: multipart/form-data
-  
-  {
-    "name": "시술소1",
-    "contact": "010-1234-5678",
-    "url": "www.naver.com",
-    "introduction": "안녕하세요 시술소1 입니다. 두피문신, 눈썹문신, 입술문신 전문입니다.",
-    "operations": [
-      {
-        "id": 1,
-        "name": "두피문신"
-      },
-      {
-        "id": 2,
-        "name": "눈썹문신"
-      },
-      {
-        "id": 3,
-        "name": "입술문신"
-      }
-    ],
-    "businessTime": {
-      "openTime": "09:00",
-      "closeTime": "18:00",
-      "breakBeginTime": "12:00",
-      "breakEndTime": "13:00",
-      "offDayOfWeek": ["sunday", "monday"]
-    },
-    "address": {
-      "dongCode": "",
-      "siDoName": "서울특별시",
-      "siGoonGooName": "마포구",
-      "eubMyunDongName": "상암동",
-      "roadNameCode": "",
-      "roadName": "월드컵북로",
-      "underGround": "",
-      "roadMainNum": "481",
-      "roadSubNum": "",
-      "siGoonGooBuildingName": "상암 오벨리스크 2차",
-      "zipCode": "03902",
-      "apartComplex": "1",
-      "eubMyungDongSerialNumber": "",
-      "latitude": "",
-      "longitude": ""
-    },
-    "categories": [
-      {
-        "id": "1L",
-        "name": "머리미용"
-      },
-      {
-        "id": "2L",
-        "name": "피부미용"
-      }
-    ],
-    "supportFacilities": [
-      {
-        "id": 1,
-        "name": "와이파이"
-      },
-      {
-        "id": 2,
-        "name": "주차가능"
-      },
-      {
-        "id": 3,
-        "name": "개인샤워실"
-      }
-    ]
-  }
-  ```
-
-- 응답
-
-  ``` http
-  HTTP/1.1 201 CREATED
-  ```
+- 에러 응답은 [8. 에러](#8-에러) 참고
 
 
 
-### 5-2. 리스트 조회(샵 이름으로 검색) 요청/응답 예시
+## 8. 오류
 
-- 요청
-
-  ``` http
-  GET /v1/shops?type=시술소&page=1&count=10&order=asc HTTP/1.1
-  Authorization: Bearer ${ACCESS_TOKEN}
-  Content-Type: application/x-www-form-urlencoded
-  ```
-
-- 응답
-
-  ``` http
-  HTTP/1.1 200 OK
-  Content-Type: application/json
-  
-  [
-    {
-      "name": "시술소1",
-      "operations": ["두피문신", "눈썹문신", "입술문신"],
-      "supportFacilities": ["주차가능", "와이파이", "샤워실"],
-      "rate": 4.5,
-      "likes": 132,
-      "thumbnail": "",
-    },
-    {
-      "name": "시술소2",
-      "operations": ["타투"],
-      "supportFacilities": ["와이파이"],
-      "rate": 3.0,
-      "likes": 20,
-      "thumbnail": ""
-    },
-    ...
-  ]
-  ```
-
-
-
-### 5-3. 상세 조회 요청/응답 예시
-
-- 요청
-
-  ``` http
-  GET /v1/shop/1 HTTP/1.1
-  Authorization: Bearer ${ACCESS_TOKEN}
-  Content-Type: application/x-www-form-urlencoded
-  ```
-
-- 응답
-
-  ``` http
-  HTTP/1.1 200 OK
-  Content-Type: application/json
-  
-  {
-    "name": "시술소1",
-    "contact": "010-1234-5678",
-    "url": "www.naver.com",
-    "introduction": "안녕하세요 시술소1 입니다. 두피문신, 눈썹문신, 입술문신 전문입니다.",
-    "operations": ["두피문신", "눈썹문신", "입술문신"],
-    "businessTime": {
-      "openTime": "09:00",
-      "closeTime": "18:00",
-      "breakBeginTime": "12:00",
-      "breanEndTime": "13:00",
-      "offDayOfWeek": ["sunday", "monday"]
-    },
-    "address": {
-      "siDoName": "서울특별시",
-      "siGoonGooName": "마포구",
-      "eubMyunDongName": "상암동",
-      "roadName": "월드컵북로",
-      "roadMainNum": "481",
-      "siGoonGooBuildingName": "상암 오벨리스크 2차",
-      "zipCode": "03902",
-      "latitude": "", 
-      "longitude": ""
-    },
-    "categories": ["머리미용", "피부미용"],
-    "supportFacilites": ["와이파이", "주차가능", "개인샤워실"],
-    "rate": 4.5,
-    "likes": 132,
-    "images": "" 
-  }
-  ```
-
-
-
-### 5-4. 수정 요청/응답 예시
-
-- 요청
-
-  ``` http
-  PATCH /v1/shop/1 HTTP/1.1
-  Authorization: Bearer ${ACCESS_TOKEN}
-  Content-Type: application/json
-  
-  {
-    "contact": "010-1234-5678",
-    "address": {
-      "siDoName": "서울특별시",
-      "siGoonGooName": "마포구",
-      "eubMyunDongName": "상암동",
-      "roadName": "월드컵북로",
-      "roadMainNum": "482",
-      "siGoonGooBuildingName": "상암 오벨리스크 123차",
-      "zipCode": "03902",
-      "latitude": "", 
-      "longitude": ""
-    }
-  }
-  ```
-
-- 응답
-
-  ``` http
-  HTTP/1.1 200 OK
-  ```
-
-
-
-### 5-5. 삭제 요청/응답 예시
-
-- 요청
-
-  ``` http
-  DELETE /v1/shop/1 HTTP/1.1
-  Authorization: Bearer ${ACCESS_TOKEN}
-  Content-Type: application/x-www-form-urlencoded
-  ```
-
-- 응답
-
-  ``` http
-  HTTP/1.1 204 No Content
-  ```
-
-
-
-### 5-6. 좋아요 요청/응답 예시
-
-- 요청
-
-  ``` http
-  POST /v1/shop/likes/${id} HTTP/1.1
-  Authorization: Bearer ${ACCESS_TOKEN}
-  Content-Type: applicaiton/x-www-form-urlencoded
-  ```
-
-- 응답
-
-  ``` http
-  HTTP/1.1 200 OK
-  ```
-
-
-
-### 5-7. 좋아요 취소 요청/응답 예시
-
-- 요청
-
-  ``` http
-  DELETE /v1/shop/likes/${id} HTTP/1.1
-  Authorization: Bearer ${ACCESS_TOKEN}
-  Content-Type: applicaiton/x-www-form-urlencoded
-  ```
-
-- 응답
-
-  ``` http
-  HTTP/1.1 204 No Content
-  ```
-
-
-
-## 6. 오류
-
-### 6-1. 오류 응답 형식
+### 8-1. 오류 응답 형식
 
 ``` http
 HTTP/1.1 404 Not Found
@@ -621,7 +588,7 @@ Content-type: application/json
 
 
 
-### 6-2. 오류 코드
+### 8-2. 오류 코드
 
 | HTTP 상태 코드 (오류 유형) | 오류 코드 | 오류 메시지                                            | 오류 발생 원인                                               |
 | -------------------------- | --------- | ------------------------------------------------------ | ------------------------------------------------------------ |
