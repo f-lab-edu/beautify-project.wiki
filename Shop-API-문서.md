@@ -400,36 +400,75 @@ Content-Type: application/json
 
 
 
-### 4-3. 요청 본문 => '이미지 파일 수정 부분 때문에 수정 필요'
+### 4-3. 요청 본문 => '수정 가능성 있음'
 
 [1. Shop 등록 API > 1-3. 요청 본문](#1-3-요청-본문) 과 동일한 형태로 수정이 필요한 필드값만 작성하면 됩니다. 단, 좋아요(likes), 평점(rate)은 각 API 통해서만 수정 가능하기 때문에 만약 본문에 필드들을 명시하여 요청을 보내더라도 해당 필드값들은 무시합니다.
+
+이미지 파일 같은 경우에는 추가나 삭제가 발생할 경우, 해당 이미지를 제외하고 전체 이미지를 다시 요청해야 합니다.
 
 
 
 ### 4-4. 요청 예시
 
-``` http
-PATCH /v1/shop/1 HTTP/1.1
-Authorization: Bearer ${ACCESS_TOKEN}
-Content-Type: multipart/form-data
+- 이미지 파일 수정/삭제가 없는 경우
 
-{
-  "contact": "010-1234-5678",
-  "address": {
-    "siDoName": "서울특별시",
-    "siGoonGooName": "마포구",
-    "eubMyunDongName": "상암동",
-    "roadName": "월드컵북로",
-    "roadMainNum": "482",
-    "siGoonGooBuildingName": "상암 오벨리스크 123차",
-    "zipCode": "03902",
-    "latitude": "", 
-    "longitude": ""
+  ``` http
+  PATCH /v1/shop/2360c169-b908-4539-8cfd-b4a258d79520 HTTP/1.1
+  Authorization: Bearer ${ACCESS_TOKEN}
+  Content-Type: multipart/form-data
+  
+  {
+    "contact": "010-1234-5678",
+    "address": {
+      "siDoName": "서울특별시",
+      "siGoonGooName": "마포구",
+      "eubMyunDongName": "상암동",
+      "roadName": "월드컵북로",
+      "roadMainNum": "482",
+      "siGoonGooBuildingName": "상암 오벨리스크 123차",
+      "zipCode": "03902",
+      "latitude": "", 
+      "longitude": ""
+    }
   }
-}
-```
+  ```
 
+- 이미지 파일 수정/삭제가 있는 경우 (기존 2개에서 1개에서 줄인 경우)
 
+  ``` http
+  PATCH /v1/shop/2360c169-b908-4539-8cfd-b4a258d79520 HTTP/1.1
+  Authorization: Bearer ${ACCESS_TOKEN}
+  Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+  
+  ------WebKitFormBoundary7MA4YWxkTrZu0gW
+  Content-Disposition: form-data; name="images"; filename="image1.jpg"
+  Content-Type: image/jpeg
+  
+  <이미지 데이터>
+  
+  ------WebKitFormBoundary7MA4YWxkTrZu0gW
+  Content-Disposition: form-data; name="shopRegistrationRequest"
+  Content-Type: application/json
+  
+  {
+    "contact": "010-1234-5678",
+    "address": {
+      "siDoName": "서울특별시",
+      "siGoonGooName": "마포구",
+      "eubMyunDongName": "상암동",
+      "roadName": "월드컵북로",
+      "roadMainNum": "482",
+      "siGoonGooBuildingName": "상암 오벨리스크 123차",
+      "zipCode": "03902",
+      "latitude": "", 
+      "longitude": ""
+    }
+  }
+  ```
+
+  
+
+  
 
 ### 4-5. 응답
 
@@ -438,6 +477,10 @@ HTTP/1.1 200 OK
 ```
 
 - 에러 응답은 [8. 에러](#8-에러) 참고
+
+
+
+</br>
 
 
 
@@ -486,6 +529,10 @@ HTTP/1.1 204 No Content
 
 
 
+</br>
+
+
+
 ## 6. Shop 좋아요 
 
 ### 6-1. 기본 정보
@@ -531,6 +578,10 @@ HTTP/1.1 200 OK
 
 
 
+</br>
+
+
+
 ## 7. Shop 좋아요 취소
 
 ### 7-1. 기본 정보
@@ -573,6 +624,10 @@ HTTP/1.1 204 No Content
 ```
 
 - 에러 응답은 [8. 에러](#8-에러) 참고
+
+
+
+</br>
 
 
 
