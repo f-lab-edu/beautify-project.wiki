@@ -2,10 +2,7 @@
 
 Shop(미용 시술소) 관련 정보를 등록/조회/수정/삭제하는 HTTP API 입니다.
 
-REST API 방식으로 호출하는 방법은 동일하나, OAuth 2.0 인증 기반이므로 로그인 API를 통해 접근 토큰(access token)을 발급받아 HTTP Header에 포함시켜 전송해야 합니다.
-
-Shop 에 필요한 이미지 파일은 최대 5개까지 업로드가 가능하며, 파일 업로드 API는 별도로 분리되어 있습니다.
-
+REST API 방식으로 호출하는 방법은 동일하나, OAuth 2.0 인증 기반이므로 Authorization API를 통해 접근 토큰(access token)을 발급받아 HTTP Header에 포함시켜 전송해야 합니다.
 
 
 ## 1. Shop 등록
