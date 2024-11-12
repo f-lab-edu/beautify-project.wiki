@@ -5,7 +5,20 @@ Shop(미용 시술소) 관련 정보를 등록/조회/수정/삭제하는 HTTP A
 REST API 방식으로 호출하는 방법은 동일하나, OAuth 2.0 인증 기반이므로 Authorization API를 통해 접근 토큰(access token)을 발급받아 HTTP Header에 포함시켜 전송해야 합니다.
 
 
+
+
 ## 1. Shop 등록
+
+Shop 등록 API에서는 `@RequestPart` 를 사용하여 multipart/form-data 형식으로 두 형식의 데이터(이미지 바이너리, JSNO)를 수신 받습니다.
+
+- Shop 이미지들
+  - Content-Type: multipart/form-data
+  - 요소 이름: images
+- Shop 등록 정보
+  - Content-Type: application/json
+  - 요소 이름: shopRegistrationInfo
+
+
 
 ### 1-1. 기본 정보
 
@@ -69,20 +82,20 @@ REST API 방식으로 호출하는 방법은 동일하나, OAuth 2.0 인증 기�
 ``` http
 POST /shop HTTP/1.1
 Authorization: Bearer ${ACCESS_TOKEN}
-Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Type: multipart/form-data; 
 
-------WebKitFormBoundary7MA4YWxkTrZu0gW
+--boundary
 Content-Disposition: form-data; name="images"; filename="image1.jpg"
 Content-Type: image/jpeg
 
-<이미지 데이터>
-------WebKitFormBoundary7MA4YWxkTrZu0gW
+<이미지 바이너리 데이터>
+--boundary
 Content-Disposition: form-data; name="images"; filename="image2.jpg"
 Content-Type: image/jpeg
 
-<이미지 데이터>
-------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="shopRegistrationRequest"
+<이미지 바이너리 데이터>
+-- boundary
+Content-Disposition: form-data; name="shopRegistrationInfo"
 Content-Type: application/json
 
 {
@@ -153,8 +166,7 @@ Content-Type: application/json
     }
   ]
 }
-------WebKitFormBoundary7MA4YWxkTrZu0gW--
-
+--boundary
 ```
 
 
@@ -373,6 +385,17 @@ Content-Type: application/json
 
 
 ## 4. Shop 수정
+
+Shop 수정 API에서는 `@RequestPart` 를 사용하여 multipart/form-data 형식으로 두 형식의 데이터(이미지 바이너리, JSNO)를 수신 받습니다.
+
+- Shop 이미지들
+  - Content-Type: multipart/form-data
+  - 요소 이름: images
+- Shop 등록 정보
+  - Content-Type: application/json
+  - 요소 이름: shopRegistrationInfo
+
+
 
 ### 4-1. 기본정보
 
