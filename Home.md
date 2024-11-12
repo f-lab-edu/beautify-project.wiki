@@ -1,9 +1,5 @@
-## API 문서
-1. [Shop API 문서](https://github.com/f-lab-edu/beautify-project/wiki/Shop-API-%EB%AC%B8%EC%84%9C)
-2. [Category API 문서]() - 작업중
-3. [Reservation API 문서]() - 작업중
-4. [Review API 문서]() - 작업중 
-5. [Member API 문서]() - 작업중
+## 개발 항목들
+https://github.com/f-lab-edu/beautify-project/wiki/%EA%B0%9C%EB%B0%9C%ED%95%B4%EC%95%BC-%ED%95%A0-%EB%AA%A9%EB%A1%9D
 
 ## Trouble Shooting
 
